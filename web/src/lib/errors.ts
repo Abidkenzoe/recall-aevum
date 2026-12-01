@@ -13,6 +13,17 @@ export function explain(error: unknown): string {
       const name = revert.data?.errorName;
       if (name === "AlreadyPaid") return "This order is already paid. Start a new order.";
       if (name === "ZeroAmount") return "The amount must be more than zero.";
+      if (name === "BadMerchantSig") return "The merchant signature doesn't match this invoice. Nothing was charged.";
+      if (name === "PayerMismatch") return "This invoice is bound to a different payer address.";
+      if (name === "AmountOutOfRange") return "That amount is outside the settler's per-invoice cap.";
+      if (name === "Expired") return "This invoice has expired. Ask the merchant for a fresh one.";
+      if (name === "NotYetValid") return "This invoice isn't valid yet. Wait a moment and try again.";
+      if (name === "AlreadySettled") return "This invoice was already settled. Its receipt is final.";
+      if (name === "RecallWindowClosed") return "The recall window has closed. The payment can no longer be recalled.";
+      if (name === "RecallWindowOpen") return "The recall window is still open. Withdrawal unlocks when it ends.";
+      if (name === "NotHeld") return "This payment is not held anymore (already recalled or settled).";
+      if (name === "NotPayer") return "Only the payer can recall this payment.";
+      if (name === "NotMerchant") return "Only the merchant can withdraw this payment.";
       const reason = revert.reason ?? "";
       if (/invalid signature/i.test(reason)) return "The signature doesn't match this order or amount. Sign again.";
       if (/expired/i.test(reason)) return "Your signature expired before it was submitted. Nothing was charged. Sign again.";
