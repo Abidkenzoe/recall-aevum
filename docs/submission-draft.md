@@ -61,8 +61,11 @@ merchant withdraw → SETTLED. Every transaction hash is in `docs/evidence.md`.
 - Contract (Aevum testnet, chain 44005): `0x92E3Aa957f8D667AC114D2ed930dF8B1556Df415`
 - Explorer: https://explorer-test.qday.info/address/0x92E3Aa957f8D667AC114D2ed930dF8B1556Df415
 - Evidence: https://github.com/Abidkenzoe/recall-aevum/blob/master/docs/evidence.md
-- Demo video: _TBD — backup recording from rehearsal_
-- Live demo URL: _TBD — if hosted (VPS) before submit; otherwise local run instructions in README_
+- Demo video: https://github.com/Abidkenzoe/recall-aevum/releases/download/demo-video/recall-backup-demo.mp4
+- Live demo: run locally per README (`./verify-local.sh` for the full
+  reproduction); live receipts are readable on-chain via
+  `getRecord(invoiceHash)` on the contract above, evidence hashes in
+  `docs/evidence.md`
 
 ## How to run locally
 
